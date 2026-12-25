@@ -47,6 +47,7 @@ import edna.chatcenter.ui.visual.uiStyle.settings.styles.TextButtonChatStyle
 import edna.chatcenter.ui.visual.uiStyle.settings.styles.messages.TextMessageStyle
 import edna.chatcenter.ui.visual.uiStyle.settings.theme.ChatColors
 import edna.chatcenter.ui.visual.uiStyle.settings.theme.ChatImages
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -516,10 +517,12 @@ class EdnaChatCenterApplication : Application() {
             darkTheme = chatDarkTheme
 
             if (needInitAsynchronously) {
+                val crashOnInitExceptionHandler = CoroutineExceptionHandler { _, throwable -> throw throwable }
                 initAsync(
                     providerUid = server.threadsGateProviderUid ?: "",
                     appMarker = server.appMarker ?: "",
                     config = chatConf,
+                    coroutineContext = Dispatchers.Main + crashOnInitExceptionHandler,
                     onInitComplete = {
                         isSdkInitializing = false
                         onInitComplete(true)

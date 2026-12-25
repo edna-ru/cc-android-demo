@@ -59,7 +59,11 @@ class UserListAdapter(private val onItemClickListener: WeakReference<ListItemCli
                     binding.userId.setTextColor(ContextCompat.getColor(binding.root.context, R.color.black_color))
                     EdnaColors.setTint(binding.root.context, binding.image, R.color.black_color)
                 }
-                binding.rootLayout.setOnClickListener { onItemClickListener.get()?.onClick(position) }
+                binding.rootLayout.setOnClickListener {
+                    val currentPosition = bindingAdapterPosition
+                    if (currentPosition == RecyclerView.NO_POSITION) return@setOnClickListener
+                    onItemClickListener.get()?.onClick(position = currentPosition)
+                }
             }
         }
     }

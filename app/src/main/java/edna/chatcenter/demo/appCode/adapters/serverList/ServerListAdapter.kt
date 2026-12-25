@@ -85,7 +85,11 @@ class ServerListAdapter(private val onItemClickListener: ListItemClickListener) 
                     )
                     EdnaColors.setTint(binding.root.context, binding.image, R.color.black_color)
                 }
-                binding.rootLayout.setOnClickListener { onItemClickListener.onClick(position) }
+                binding.rootLayout.setOnClickListener {
+                    val currentPosition = bindingAdapterPosition
+                    if (currentPosition == RecyclerView.NO_POSITION) return@setOnClickListener
+                    onItemClickListener.onClick(position = currentPosition)
+                }
             }
         }
     }
